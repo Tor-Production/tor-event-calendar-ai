@@ -136,7 +136,7 @@
     "/api/capabilities": {
       "get": {
         "summary": "Versioned enforced limits and connection metadata",
-        "description": "Schema 2026-11-12.1; no private data, no invented Cloudflare remaining quota.",
+        "description": "Schema 2026-12-17.1; no private data, no invented Cloudflare remaining quota.",
         "operationId": "get__api_capabilities",
         "security": [],
         "parameters": [],
@@ -276,6 +276,144 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Identity"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "HTTP 400; inspect stable code/error and do not blindly retry writes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "HTTP 401; inspect stable code/error and do not blindly retry writes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "HTTP 403; inspect stable code/error and do not blindly retry writes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "HTTP 404; inspect stable code/error and do not blindly retry writes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: account, revision, idempotency or publication guard",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "411": {
+            "description": "HTTP 411; inspect stable code/error and do not blindly retry writes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "HTTP 413; inspect stable code/error and do not blindly retry writes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "HTTP 429; inspect stable code/error and do not blindly retry writes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "HTTP 500; inspect stable code/error and do not blindly retry writes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "HTTP 503; inspect stable code/error and do not blindly retry writes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/account/plan": {
+      "get": {
+        "summary": "Read effective allowances and usage for the connected account",
+        "description": "The optional YYYY-MM selects the UTC planned month for saved entries. Every retained entry counts once regardless of status. Email usage stays in the current UTC delivery month. Read the returned allowances for this account, including preserved legacy benefits. Agent capabilities require a separately available client or authorized publisher. See https://nambli.com/pricing for public terms.",
+        "operationId": "get__api_account_plan",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "month",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{3}-(0[1-9]|1[0-2])$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountPlan"
                 }
               }
             }
@@ -1839,8 +1977,8 @@
     },
     "/api/calendar-entries": {
       "get": {
-        "summary": "Page compact event summaries in half-open UTC range",
-        "description": "",
+        "summary": "Page compact event summaries chronologically",
+        "description": "For a half-open range, supply both from and to. Optional title, platform and publication status filters apply before offset pagination. For the entire calendar, set view=all and supply only limit and an optional cursor. All events use ascending scheduled time and ID. Continue with nextCursor until it is null.",
         "operationId": "get__api_calendar_entries",
         "security": [
           {
@@ -1854,7 +1992,7 @@
           {
             "name": "from",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string",
               "format": "date-time",
@@ -1864,11 +2002,29 @@
           {
             "name": "to",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string",
               "format": "date-time",
               "description": "An exact datetime with Z or explicit UTC offset; no date-only values."
+            }
+          },
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "const": "all"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Use the nextCursor returned by the same account in all-events mode."
             }
           },
           {
@@ -1879,7 +2035,7 @@
               "type": "integer",
               "minimum": 1,
               "maximum": 500,
-              "default": 500
+              "description": "Range mode allows 1–500 (default 500). All-events mode allows 1–100 (default 50)."
             }
           },
           {
@@ -1890,7 +2046,7 @@
               "type": "integer",
               "minimum": 0,
               "maximum": 100000,
-              "default": 0
+              "description": "Range mode only. Defaults to 0."
             }
           },
           {
@@ -2049,7 +2205,7 @@
       },
       "post": {
         "summary": "Create event, with optional stable UUID",
-        "description": "Same supplied ID and exact data is idempotent (200); a different body conflicts. No publish/schedule side effect.",
+        "description": "Same supplied ID and exact data is idempotent (200). On 503 EVENT_SAVE_UNCONFIRMED, reuse the returned eventId and identical content. An unavailable ID returns 409 EVENT_ID_CONFLICT. A monthly quota rejection returns 409 MONTHLY_RECORD_LIMIT. Calendar writes never publish or schedule.",
         "operationId": "post__api_calendar_entries",
         "security": [
           {
@@ -2071,6 +2227,16 @@
           }
         },
         "responses": {
+          "200": {
+            "description": "Matching event already saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Event"
+                }
+              }
+            }
+          },
           "201": {
             "description": "Success",
             "content": {
@@ -2323,7 +2489,7 @@
       },
       "patch": {
         "summary": "Guarded event edit or confirmed cancellation",
-        "description": "",
+        "description": "On 503 EVENT_SAVE_UNCONFIRMED read the saved event before retrying with the original eventRevision. Compare competing edits on 409 STALE_REVISION. Check monthly capacity on 409 MONTHLY_RECORD_LIMIT.",
         "operationId": "patch__api_calendar_entries__id_",
         "security": [
           {
@@ -3894,8 +4060,8 @@
     },
     "/api/events": {
       "get": {
-        "summary": "Page compact event summaries in half-open UTC range",
-        "description": "No-redirect compatibility alias. ",
+        "summary": "Page compact event summaries chronologically",
+        "description": "No-redirect compatibility alias. For a half-open range, supply both from and to. Optional title, platform and publication status filters apply before offset pagination. For the entire calendar, set view=all and supply only limit and an optional cursor. All events use ascending scheduled time and ID. Continue with nextCursor until it is null.",
         "operationId": "get__api_events",
         "security": [
           {
@@ -3909,7 +4075,7 @@
           {
             "name": "from",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string",
               "format": "date-time",
@@ -3919,11 +4085,29 @@
           {
             "name": "to",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string",
               "format": "date-time",
               "description": "An exact datetime with Z or explicit UTC offset; no date-only values."
+            }
+          },
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "const": "all"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Use the nextCursor returned by the same account in all-events mode."
             }
           },
           {
@@ -3934,7 +4118,7 @@
               "type": "integer",
               "minimum": 1,
               "maximum": 500,
-              "default": 500
+              "description": "Range mode allows 1–500 (default 500). All-events mode allows 1–100 (default 50)."
             }
           },
           {
@@ -3945,7 +4129,7 @@
               "type": "integer",
               "minimum": 0,
               "maximum": 100000,
-              "default": 0
+              "description": "Range mode only. Defaults to 0."
             }
           },
           {
@@ -4104,7 +4288,7 @@
       },
       "post": {
         "summary": "Create event, with optional stable UUID",
-        "description": "No-redirect compatibility alias. Same supplied ID and exact data is idempotent (200); a different body conflicts. No publish/schedule side effect.",
+        "description": "No-redirect compatibility alias. Same supplied ID and exact data is idempotent (200). On 503 EVENT_SAVE_UNCONFIRMED, reuse the returned eventId and identical content. An unavailable ID returns 409 EVENT_ID_CONFLICT. A monthly quota rejection returns 409 MONTHLY_RECORD_LIMIT. Calendar writes never publish or schedule.",
         "operationId": "post__api_events",
         "security": [
           {
@@ -4126,6 +4310,16 @@
           }
         },
         "responses": {
+          "200": {
+            "description": "Matching event already saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Event"
+                }
+              }
+            }
+          },
           "201": {
             "description": "Success",
             "content": {
@@ -4378,7 +4572,7 @@
       },
       "patch": {
         "summary": "Guarded event edit or confirmed cancellation",
-        "description": "No-redirect compatibility alias. ",
+        "description": "No-redirect compatibility alias. On 503 EVENT_SAVE_UNCONFIRMED read the saved event before retrying with the original eventRevision. Compare competing edits on 409 STALE_REVISION. Check monthly capacity on 409 MONTHLY_RECORD_LIMIT.",
         "operationId": "patch__api_events__id_",
         "security": [
           {
@@ -6601,9 +6795,23 @@
             "items": {
               "type": "string"
             }
+          },
+          "eventId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "eventRevision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "retry": {
+            "enum": [
+              "same_id_and_content",
+              "read_before_retry"
+            ]
           }
         },
-        "description": "Legacy routes use error; AI routes additionally use a stable uppercase code."
+        "description": "Calendar save errors include a stable code. EVENT_SAVE_UNCONFIRMED identifies the event and safe retry procedure."
       },
       "Identity": {
         "type": "object",
@@ -6633,6 +6841,187 @@
               "read",
               "manage"
             ]
+          }
+        }
+      },
+      "AccountPlan": {
+        "type": "object",
+        "required": [
+          "accountId",
+          "policyVersion",
+          "plan",
+          "accessSource",
+          "source",
+          "allowances",
+          "usage",
+          "quotaTimeZone"
+        ],
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "policyVersion": {
+            "type": "integer"
+          },
+          "plan": {
+            "enum": [
+              "free",
+              "legacy",
+              "basic"
+            ]
+          },
+          "accessSource": {
+            "enum": [
+              "baseline",
+              "trial",
+              "complimentary",
+              "subscription"
+            ],
+            "description": "Effective access. trial identifies a timed Basic trial. complimentary identifies lifetime Basic granted to an individually approved tester."
+          },
+          "source": {
+            "enum": [
+              "baseline",
+              "pilot",
+              "complimentary",
+              "subscription"
+            ],
+            "deprecated": true,
+            "description": "Original REST discriminator. A timed Basic trial retains the pilot value here. New clients should use accessSource."
+          },
+          "grants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "source",
+                "accessSource"
+              ],
+              "properties": {
+                "accessSource": {
+                  "enum": [
+                    "trial",
+                    "subscription"
+                  ]
+                },
+                "source": {
+                  "enum": [
+                    "pilot",
+                    "subscription"
+                  ],
+                  "deprecated": true
+                }
+              }
+            },
+            "description": "Timed trial and paid grant history. Lifetime tester approval is reported separately in complimentary."
+          },
+          "quotaTimeZone": {
+            "type": "string"
+          },
+          "allowances": {
+            "type": "object",
+            "properties": {
+              "recordsPerMonth": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "Retained entries in each planned month. Null means unlimited."
+              },
+              "storageBytes": {
+                "type": "integer",
+                "description": "Effective account allowance in decimal bytes."
+              },
+              "reminderEmailsPerMonth": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "Calendar emails per delivery month. Null means unlimited."
+              }
+            }
+          },
+          "baseline": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "usage": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "restrictions": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "capabilities": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "runtimeRequirements": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "trial": {
+            "type": "object",
+            "properties": {
+              "canActivate": {
+                "type": "boolean"
+              },
+              "activationCount": {
+                "type": "integer"
+              },
+              "startsAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "endsAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "nextEligibleAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "description": "One explicit 60-day Basic trial per UTC calendar year. A trial spanning New Year finishes before another starts. Activation requires the verified user in Account settings."
+          },
+          "pilot": {
+            "type": "object",
+            "deprecated": true,
+            "description": "Legacy trial metadata. When lifetime tester access is the effective source and the trial has ended, status is inactive. The trial field retains the historical status and dates."
+          },
+          "complimentary": {
+            "type": "object",
+            "required": [
+              "active",
+              "startsAt"
+            ],
+            "properties": {
+              "active": {
+                "type": "boolean"
+              },
+              "startsAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "description": "Lifetime Basic granted by owner approval. Independent of trial history and paid subscriptions."
+          },
+          "priceContinuity": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Existing subscription terms. The public price for a new buyer can differ."
           }
         }
       },
@@ -6930,6 +7319,14 @@
             "type": "object",
             "additionalProperties": true
           },
+          "publicationLinkIssue": {
+            "type": "string",
+            "enum": [
+              "missing",
+              "review"
+            ],
+            "description": "Only present for confirmed publications that need attention. Missing means the permalink is absent. Review means the stored link or receipt cannot be verified. Check the full event before repairing a missing link. Never publish again to recover a link."
+          },
           "followUpResults": {
             "type": "object",
             "additionalProperties": true
@@ -6938,6 +7335,24 @@
       },
       "EventList": {
         "type": "object",
+        "required": [
+          "events",
+          "truncated"
+        ],
+        "oneOf": [
+          {
+            "required": [
+              "limit",
+              "offset",
+              "nextOffset"
+            ]
+          },
+          {
+            "required": [
+              "nextCursor"
+            ]
+          }
+        ],
         "properties": {
           "events": {
             "type": "array",
@@ -6953,8 +7368,8 @@
                 },
                 "scheduledAt": {
                   "type": "string",
-                  "format": "date-time",
-                  "description": "An exact datetime with Z or explicit UTC offset; no date-only values."
+                  "pattern": "^(?:[0-9]{4}|[+-][0-9]{6})-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$",
+                  "description": "Normalized UTC instant. Years outside 0000–9999 use a sign and six digits."
                 },
                 "customFields": {
                   "type": "object",
@@ -6977,6 +7392,19 @@
                     "string",
                     "null"
                   ]
+                },
+                "publicationLinkIssue": {
+                  "type": "string",
+                  "enum": [
+                    "missing",
+                    "review"
+                  ],
+                  "description": "Only present for confirmed publications that need attention. Missing means the permalink is absent. Review means the stored link or receipt cannot be verified. Check the full event before repairing a missing link. Never publish again to recover a link."
+                },
+                "attachmentCount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Number of saved attachments, including files without a field binding."
                 }
               },
               "description": "Compact projection only; no full post text or file bytes."
@@ -6996,6 +7424,13 @@
               "integer",
               "null"
             ]
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "All-events mode. Pass this opaque account-specific value as cursor for the next page. Null on the last page."
           }
         }
       },
@@ -7498,6 +7933,18 @@
           "platformDefaults": {
             "type": "object",
             "additionalProperties": true
+          },
+          "language": {
+            "enum": [
+              "en",
+              "uk",
+              "ru",
+              "de",
+              "es",
+              "fr",
+              null
+            ],
+            "description": "Account interface language. Null uses the regional default."
           }
         }
       },
@@ -7584,5 +8031,5 @@
     "mime": "any; served as authenticated attachment",
     "remainingQuota": null
   },
-  "x-schema-version": "2026-11-12.1"
+  "x-schema-version": "2026-12-17.1"
 }

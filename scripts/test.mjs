@@ -1,11 +1,49 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {mkdtemp,readFile,writeFile,rm,symlink,mkdir} from 'node:fs/promises';
 import path from 'node:path';
 import {tmpdir} from 'node:os';
+import {OPENAPI} from '../src/api-contract.mjs';
+import {SCHEMA_VERSION} from '../src/platforms.mjs';
 import {dayRange,localInstant,validateInstant} from '../src/time.mjs';
 import {planCreate} from '../src/plan.mjs';
 import {installSkill} from '../src/cli.mjs';
 import {Profiles,DEFAULT_ORIGIN,canonicalOrigin} from '../src/profiles.mjs';
+
+async function verifyContractSnapshot(){
+  const read=name=>readFile(new URL('../'+name,import.meta.url));
+  const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+  const spec='skills/nambli/references/openapi.json';
+  const files=['src/time.mjs','src/time.d.mts','src/plan.mjs','src/plan.d.mts','src/platforms.mjs','src/platforms.d.mts','src/api-contract.mjs',spec];
+  const receipt=JSON.parse(await read('contracts/source.json'));
+  assert.equal(receipt.sourceRepository,'Tor-Production/tor-event-calendar');
+  assert.match(receipt.sourceCommit,/^[0-9a-f]{40}$/);
+  assert.equal(receipt.sourceDirty,false);
+  assert.equal(receipt.schemaVersion,SCHEMA_VERSION);
+  assert.equal(OPENAPI['x-schema-version'],SCHEMA_VERSION);
+  assert.deepEqual(Object.keys(receipt.files).sort(),files.sort());
+  for(const name of files)assert.equal(hash(await read(name)),receipt.files[name],name+' differs from the contract receipt');
+  assert.equal(hash(JSON.stringify(OPENAPI,null,2)+'\n'),receipt.files[spec],'OpenAPI differs from the generated schema');
+
+  // Range queries use offsets. All-events queries reject from/to and use an opaque cursor.
+  for(const route of ['/api/calendar-entries','/api/events']){
+    const operation=OPENAPI.paths[route].get;
+    const query=Object.fromEntries(operation.parameters.filter(p=>p.in==='query').map(p=>[p.name,p]));
+    assert.ok(operation.parameters.every(p=>!p.required),route+' must support view=all without dates');
+    for(const key of ['from','to'])assert.equal(query[key].schema.format,'date-time');
+    assert.equal(query.offset.schema.type,'integer');
+    assert.equal(query.view.schema.const,'all');
+    assert.equal(query.cursor.schema.type,'string');
+    assert.equal(operation.responses[200].content['application/json'].schema.$ref,'#/components/schemas/EventList');
+  }
+  const list=OPENAPI.components.schemas.EventList;
+  assert.deepEqual(list.required,['events','truncated']);
+  assert.deepEqual(list.oneOf,[{required:['limit','offset','nextOffset']},{required:['nextCursor']}]);
+  assert.deepEqual(list.properties.nextOffset.type,['integer','null']);
+  assert.deepEqual(list.properties.nextCursor.type,['string','null']);
+}
+
+await verifyContractSnapshot();
 const directory=await mkdtemp(path.join(tmpdir(),'tor-calendar-consumer-'));
 const packageVersion=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')).version;
 try{

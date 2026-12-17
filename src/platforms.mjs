@@ -1,5 +1,5 @@
 // One registry for the browser, Worker, CLI and on-demand skill questions.
-export const SCHEMA_VERSION = '2026-11-12.1';
+export const SCHEMA_VERSION = '2026-12-17.1';
 export const LINKEDIN_REACTION_OPTIONS = Object.freeze([
   {value:'none',label:'No reaction'},
   {value:'like',label:'Like'},
