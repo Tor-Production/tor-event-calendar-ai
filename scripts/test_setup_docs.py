@@ -9,7 +9,7 @@ README = (ROOT / 'README.md').read_text(encoding='utf-8')
 SITE = (ROOT / 'docs/index.html').read_text(encoding='utf-8')
 GUIDE = (ROOT / 'skills/nambli/references/connections.md').read_text(encoding='utf-8')
 CALENDAR = 'https://nambli.com/app'
-CLI = 'https://github.com/Tor-Production/tor-event-calendar-ai#optional-local-cli'
+CLI = 'https://github.com/Tor-Production/tor-event-calendar-ai/blob/develop/README.md#optional-local-cli'
 
 
 class SetupDocs(unittest.TestCase):
@@ -32,6 +32,7 @@ class SetupDocs(unittest.TestCase):
             self.assertIn('npm install --global tor-event-calendar-ai', section)
             self.assertLess(section.index('tor-calendar accounts list'), section.index('tor-calendar connect --scope read'))
             self.assertNotRegex(section, r'(?m)^tor-calendar connect$')
+            self.assertIn('expired or revoked access', section)
             self.assertIn('tor-calendar whoami', section)
             self.assertIn('tor-calendar today --zone', section)
         for command in ('whoami', 'today'):

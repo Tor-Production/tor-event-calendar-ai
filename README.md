@@ -74,7 +74,7 @@ Codex has a direct opening button. Other clients use the instructions below or t
 Copy this request into your AI client:
 
 ```text
-Help me connect nambli to this AI client. Use the client's official MCP setup method for a remote Streamable HTTP server named nambli at https://nambli.com/mcp, with browser OAuth. Inspect the existing configuration and preserve other connections. Configure it here if possible. Otherwise give me the exact steps for this client. Let me finish sign-in and account consent in my browser. Then verify the connection by showing my connected account and today's events in Europe/Bucharest. If remote OAuth MCP is unavailable, offer the web calendar at https://nambli.com/app. If this client can run local commands and I choose the CLI, follow https://github.com/Tor-Production/tor-event-calendar-ai#optional-local-cli. Do not claim success until the connection is verified.
+Help me connect nambli to this AI client. Use the client's official MCP setup method for a remote Streamable HTTP server named nambli at https://nambli.com/mcp, with browser OAuth. Inspect the existing configuration and preserve other connections. Configure it here if possible. Otherwise give me the exact steps for this client. Let me finish sign-in and account consent in my browser. Then verify the connection by showing my connected account and today's events in Europe/Bucharest. If remote OAuth MCP is unavailable, offer the web calendar at https://nambli.com/app. If this client can run local commands and I choose the CLI, follow https://github.com/Tor-Production/tor-event-calendar-ai/blob/develop/README.md#optional-local-cli. Do not claim success until the connection is verified.
 ```
 
 ### Manual setup
@@ -178,9 +178,9 @@ tor-calendar version
 tor-calendar accounts list
 ```
 
-If you already have a profile for the intended account and server, reuse it. With multiple profiles, use the same ID from `accounts list` for both `tor-calendar whoami --account PROFILE_ID` and `tor-calendar today --account PROFILE_ID`.
+If you already have a working profile for the intended account and server, reuse it. With multiple profiles, use the same ID from `accounts list` for both `tor-calendar whoami --account PROFILE_ID` and `tor-calendar today --account PROFILE_ID`.
 
-For your first connection, request read access. Open the link printed by the CLI and check the device and calendar account before approving it.
+For a new connection or to replace expired or revoked access, request read access. Open the link printed by the CLI and check the device and calendar account before approving it.
 
 ```sh
 tor-calendar connect --scope read

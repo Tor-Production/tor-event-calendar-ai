@@ -48,9 +48,9 @@ tor-calendar version
 tor-calendar accounts list
 ```
 
-Reuse the profile matching the intended server origin and calendar account. With multiple profiles, use its ID from `accounts list` for `tor-calendar whoami --account PROFILE_ID` and `tor-calendar today --account PROFILE_ID`. Confirm the identity before reading events.
+Reuse a working profile matching the intended server origin and calendar account. With multiple profiles, use its ID from `accounts list` for `tor-calendar whoami --account PROFILE_ID` and `tor-calendar today --account PROFILE_ID`. Confirm the identity before reading events.
 
-For a new connection, run `tor-calendar connect --scope read`. Open the link it prints, check the device and account, and approve read access. Back in the terminal, run `tor-calendar whoami` and confirm the intended account before `tor-calendar today`. An empty event list is valid. If the calendar has no saved timezone, supply an IANA name, for example `tor-calendar today --zone Europe/Kyiv`. Request `tor-calendar connect --scope manage` only for an intended write with that account.
+For a new connection or to replace expired or revoked access, run `tor-calendar connect --scope read`. Open the link it prints, check the device and account, and approve read access. Back in the terminal, run `tor-calendar whoami` and confirm the intended account before `tor-calendar today`. An empty event list is valid. If the calendar has no saved timezone, supply an IANA name, for example `tor-calendar today --zone Europe/Kyiv`. Request `tor-calendar connect --scope manage` only for an intended write with that account.
 
 The CLI and remote plugin have separate grants. A local install does not authorize the remote plugin or establish native-client acceptance. For a user-selected source checkout, check its version with `node src/cli.mjs version`.
 
