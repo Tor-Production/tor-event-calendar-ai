@@ -74,7 +74,7 @@ Codex has a direct opening button. Other clients use the instructions below or t
 Copy this request into your AI client:
 
 ```text
-Help me connect nambli to this AI client. Use the client's official MCP setup method for a remote Streamable HTTP server named nambli at https://nambli.com/mcp, with browser OAuth. Inspect the existing configuration and preserve other connections. If you can configure it here, do so; otherwise give me the exact steps for this client. Let me finish sign-in and account consent in my browser. Then verify the connection by showing my connected account and today's events in Europe/Bucharest. If this client cannot use remote OAuth MCP, explain the supported local helper alternative at https://github.com/Tor-Production/tor-event-calendar-ai. Do not claim success until the connection is verified.
+Help me connect nambli to this AI client. Use the client's official MCP setup method for a remote Streamable HTTP server named nambli at https://nambli.com/mcp, with browser OAuth. Inspect the existing configuration and preserve other connections. Configure it here if possible. Otherwise give me the exact steps for this client. Let me finish sign-in and account consent in my browser. Then verify the connection by showing my connected account and today's events in Europe/Bucharest. If remote OAuth MCP is unavailable, offer the web calendar at https://nambli.com/app. If this client can run local commands and I choose the CLI, follow https://github.com/Tor-Production/tor-event-calendar-ai/blob/develop/README.md#optional-local-cli. Do not claim success until the connection is verified.
 ```
 
 ### Manual setup
@@ -164,34 +164,55 @@ mcp_servers:
 
 [Official instructions](https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp/)
 
-For another client, add a remote Streamable HTTP server named **nambli** at `https://nambli.com/mcp`, finish browser OAuth, and verify your connected account. Merge configuration examples with existing settings. If remote OAuth MCP is unavailable, use the optional local helper below. Manual MCP setup does not install the packaged skill.
+For another client, add a remote Streamable HTTP server named **nambli** at `https://nambli.com/mcp`, finish browser OAuth, and verify your connected account. Merge configuration examples with existing settings. Manual MCP setup does not install the packaged skill. If your client cannot use remote OAuth MCP, open the [web calendar](https://nambli.com/app) or choose the [local CLI](#optional-local-cli) on a computer with a terminal.
 
 ## Optional local CLI
+
+If you use a phone or browser-only chat, open the [web calendar](https://nambli.com/app) directly. A cloud chat cannot run commands on your computer. For interactive CLI use, you need Node.js 22.18 or later, npm, and an unlocked OS keychain.
+
+Install the stable CLI from npm and check the version and existing profiles.
+
+```sh
+npm install --global tor-event-calendar-ai
+tor-calendar version
+tor-calendar accounts list
+```
+
+If you already have a working profile for the intended account and server, reuse it. With multiple profiles, use the same ID from `accounts list` for both `tor-calendar whoami --account PROFILE_ID` and `tor-calendar today --account PROFILE_ID`.
+
+For a new connection or to replace expired or revoked access, request read access. Open the link printed by the CLI and check the device and calendar account before approving it.
+
+```sh
+tor-calendar connect --scope read
+```
+
+Back in the terminal, check the account first. Pairing a new profile can leave a previous default in place. If you have multiple profiles, use `tor-calendar whoami --account PROFILE_ID` with the ID from `accounts list` or the `profile` value printed by `connect`.
+
+```sh
+tor-calendar whoami
+```
+
+Continue only if the account matches the one you intended. If you selected a profile above, use `tor-calendar today --account PROFILE_ID` with the same ID.
+
+```sh
+tor-calendar today
+```
+
+If your calendar has no saved timezone, specify one with an IANA name, for example `tor-calendar today --zone Europe/Kyiv`. An empty event list is a valid result. To create or edit events, request `tor-calendar connect --scope manage` for that account.
+
+The CLI has its own browser grant and stores credentials in the OS keychain. Never paste credentials into a conversation. See the [connection reference](skills/nambli/references/connections.md#optional-local-cli) for account selection and revocation.
+
+To install the optional skill for a local AI client, run `tor-calendar install-skill codex` and invoke the installed skill explicitly. Other supported client names are `claude`, `cursor`, `copilot`, `gemini`, and `hermes`. The development channel is available as `tor-event-calendar-ai@dev`.
+
+### Recover an uncertain save
 
 If `tor-calendar create` returns `EVENT_SAVE_UNCONFIRMED`, check `tor-calendar get <eventId>` using the reported `details.eventId` and the same account. To complete the original request, run `tor-calendar retry-create <recoveryId>` using `details.recoveryId`, on the same machine with the same account and origin. The retry keeps the original UUID, scheduled instant, timezone and publishing settings, including defaults resolved from relative dates and platform preferences. It also checks attached source files against their original hashes before uploading them.
 
 The CLI stores the pending request, absolute source paths and file hashes in the current user's calendar configuration directory. Treat it as private draft data. It is removed after a confirmed save or a definitive initial failure. To clear an abandoned retry, run `tor-calendar discard-create-recovery <recoveryId>` with the same account and origin. For an uncertain `update` or `move`, compare the saved entry with your edits and include the reported `details.eventRevision` in an `update` retry.
 
-The local helper supports Codex, Claude, Cursor, GitHub Copilot CLI, Gemini CLI, and Hermes. It needs Node 22.18+ and an unlocked OS keychain; ordinary remote plugin use needs neither. For browser pairing and account selection, see the [connection reference](skills/nambli/references/connections.md#optional-local-cli).
-
-Install the stable CLI from npm and check its version.
-
-```sh
-npm install --global tor-event-calendar-ai
-tor-calendar version
-```
-
-For the development channel, install `tor-event-calendar-ai@dev`. To set up a client, replace `codex` below with `claude`, `cursor`, `copilot`, `gemini`, or `hermes` as needed.
-
-```sh
-tor-calendar install-skill codex
-tor-calendar connect
-tor-calendar whoami
-```
-
-Follow the browser approval link printed by `connect`, approve the matching device and calendar account, and return to the terminal. The helper stores credentials in the OS keychain; never paste them into a conversation. Invoke the installed calendar skill explicitly when you want to use it.
-
 ## Source validation and support
+
+Run `python scripts/test_setup_docs.py` to check the setup prompt and fallback links offline.
 
 From a clean checkout run `npm ci --ignore-scripts`, `npm test`, create `dist/`, then run `npm pack --pack-destination dist`, `python scripts/package.py`, and `python scripts/test_package.py`. Package checks do not establish catalog approval or OAuth acceptance. [Support](https://github.com/Tor-Production/tor-event-calendar-ai/issues) · [Privacy](https://nambli.com/privacy) · [Terms](https://nambli.com/ai/terms) · [Catalog status](submission/status.md)
 

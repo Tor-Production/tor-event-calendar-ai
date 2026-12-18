@@ -38,7 +38,21 @@ The 0.2.0 CLI defaults new connections to nambli. Its technical command, profile
 
 ## Optional local CLI
 
-Use this route only when the user explicitly chooses the local CLI. If `tor-calendar` is unavailable, check that this host supplies a local Node 22.18+ shell and an unlocked OS keychain. Use the exact 0.3.2 GitHub release tarball and its recorded SHA-256, or an explicitly selected local checkout (`node src/cli.mjs version`). The GitHub package release is separate from the OpenAI store listing; it does not establish catalog approval or a native-client acceptance result. Existing release artifacts retain their original bytes. Check `version` and `accounts list` first. Reuse an existing matching origin/account profile and verify it with `whoami --account <profile-id>`; run `connect` for browser approval only when the chosen route needs a new/repaired grant. This is a separate connection from the remote plugin. If this host cannot execute a local CLI/use its secure store, report that concrete limitation; do not claim a connected account or read someone else's secrets.
+Use this route only when the user chooses the local CLI. For a browser-only or mobile client, offer the [web calendar](https://nambli.com/app). If the host lacks a local shell or secure credential storage, explain that limitation. An MCP error alone does not authorize switching accounts, asking for credentials or repeating a write through another client.
+
+Interactive setup requires Node.js 22.18 or later, npm, and an unlocked OS keychain. If the CLI is missing, install the stable npm package. Check the version and available profiles before starting a new connection.
+
+```sh
+npm install --global tor-event-calendar-ai
+tor-calendar version
+tor-calendar accounts list
+```
+
+Reuse a working profile matching the intended server origin and calendar account. With multiple profiles, use its ID from `accounts list` for `tor-calendar whoami --account PROFILE_ID` and `tor-calendar today --account PROFILE_ID`. Confirm the identity before reading events.
+
+For a new connection or to replace expired or revoked access, run `tor-calendar connect --scope read`. Open the link it prints, check the device and account, and approve read access. Back in the terminal, run `tor-calendar whoami` and confirm the intended account before `tor-calendar today`. An empty event list is valid. If the calendar has no saved timezone, supply an IANA name, for example `tor-calendar today --zone Europe/Kyiv`. Request `tor-calendar connect --scope manage` only for an intended write with that account.
+
+The CLI and remote plugin have separate grants. A local install does not authorize the remote plugin or establish native-client acceptance. For a user-selected source checkout, check its version with `node src/cli.mjs version`.
 
 The CLI runs locally with Node 22.18+ and stores tokens in Windows Credential Manager, macOS Keychain or Linux Secret Service via pinned `@napi-rs/keyring` 2.1.0. Linux explicitly requires Secret Service; a missing/locked store fails closed. Only non-secret profile metadata is written to `%LOCALAPPDATA%/tor-event-calendar/profiles.json` (Windows) or `~/.config/tor-event-calendar/profiles.json` (macOS/Linux), outside repositories and installed skills.
 
