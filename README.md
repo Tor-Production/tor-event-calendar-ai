@@ -186,10 +186,15 @@ For a new connection or to replace expired or revoked access, request read acces
 tor-calendar connect --scope read
 ```
 
-Back in the terminal, verify the account with `whoami` before listing today's events.
+Back in the terminal, check the account first. Pairing a new profile can leave a previous default in place. If you have multiple profiles, use `tor-calendar whoami --account PROFILE_ID` with the ID from `accounts list` or the `profile` value printed by `connect`.
 
 ```sh
 tor-calendar whoami
+```
+
+Continue only if the account matches the one you intended. If you selected a profile above, use `tor-calendar today --account PROFILE_ID` with the same ID.
+
+```sh
 tor-calendar today
 ```
 

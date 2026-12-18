@@ -25,6 +25,16 @@ class SetupDocs(unittest.TestCase):
         for url in (CALENDAR, CLI):
             self.assertIn(f'href="{url}"', fallback)
 
+    def test_identity_check_is_a_separate_copy_step(self):
+        section = README.split('\n## Optional local CLI\n')[1].split('\n### ')[0]
+        blocks = re.findall(r'```sh\n(.*?)\n```', section, re.DOTALL)
+        self.assertIn('tor-calendar whoami', blocks)
+        self.assertIn('tor-calendar today', blocks)
+        self.assertLess(blocks.index('tor-calendar whoami'), blocks.index('tor-calendar today'))
+        for block in blocks:
+            if 'tor-calendar whoami' in block:
+                self.assertNotIn('tor-calendar today', block)
+
     def test_local_setup_checks_profiles_and_starts_read_only(self):
         for source in (README, GUIDE):
             section = source.split('\n## Optional local CLI\n')[1].split('\n## ')[0]
