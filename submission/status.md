@@ -1,4 +1,16 @@
-# nambli package and catalog status — 20 October 2026
+# nambli package and catalog status
+
+## Verified on 29 December 2026
+
+[nambli by Tor Production](https://chatgpt.com/plugins/plugin_asdk_app_6ac54a92dbf88191918a9a882ae4fc03) is publicly listed for ChatGPT and Codex. OpenAI showed **0.3.2 Published**, all **20 of 20 MCP tools published** and no findings in the latest MCP scan. Each workspace controls which plugins and tools users can access. Confirm the account and available tools in the active client.
+
+The public plugin, the GitHub development branch and the npm CLI have separate release histories. No replacement package was submitted in this update. See the [ChatGPT guide](../ecosystems/chatgpt/README.md) and [Codex guide](../ecosystems/codex/README.md) for installation.
+
+---
+
+## Historical review notes through 20 October 2026
+
+The dated records below describe the pre-publication review. The December check supersedes the pending status and approval prerequisites recorded here.
 
 GitHub distribution, installed development packages and OpenAI catalog review are separate. Stable GitHub v0.3.2 and the frozen Portal package remain unchanged. The owner confirmed on 20 October that the current package is still under OpenAI review; the last direct Portal inspection recorded here is 15 October. No fresh Portal status, approval or completed scan is claimed today.
 

@@ -151,8 +151,9 @@ def main():
         if (interface['displayName'] != 'nambli' or interface['websiteURL'] != 'https://nambli.com'
                 or interface['privacyPolicyURL'] != 'https://nambli.com/privacy'
                 or interface['termsOfServiceURL'] != 'https://nambli.com/terms'
-                or site['listingStatus'] != 'draft' or site['listingURL'] is not None):
-            raise AssertionError('nambli identity or unpublished listing state differs')
+                or site['listingStatus'] != 'published'
+                or site['listingURL'] != 'https://chatgpt.com/plugins/plugin_asdk_app_6ac54a92dbf88191918a9a882ae4fc03'):
+            raise AssertionError('nambli identity or published listing differs')
         if 'value: "nambli"' not in dependency or f'url: "{MCP_URL}"' not in dependency:
             raise AssertionError('Skill dependency does not match packaged MCP server')
 
