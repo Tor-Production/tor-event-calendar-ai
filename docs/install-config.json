@@ -3,8 +3,8 @@
   "siteURL": "https://nambli.com/connect-ai",
   "calendarURL": "https://nambli.com/",
   "mcpURL": "https://nambli.com/mcp",
-  "listingURL": null,
-  "listingStatus": "draft",
+  "listingURL": "https://chatgpt.com/plugins/plugin_asdk_app_6ac54a92dbf88191918a9a882ae4fc03",
+  "listingStatus": "published",
   "codexURL": "codex://plugins/install/tor-event-calendar-ai?marketplace=personal",
   "codexDirectoryURL": "codex://plugins"
 }

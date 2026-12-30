@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Connect nambli to Codex with one plugin install and browser sign-in. Open nambli, connect your calendar, and try your first request.">
+  <meta name="description" content="Connect your nambli calendar to ChatGPT or Codex. Find the official plugin, approve calendar access and try your first request.">
   <meta name="color-scheme" content="dark light">
-  <title>Connect Codex · nambli</title>
+  <title>Connect ChatGPT or Codex · nambli</title>
   <link rel="icon" type="image/png" href="./assets/nambli-mark.png">
   <style>
     :root {
@@ -85,33 +85,39 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><div class="shell">
     <a class="brand" href="https://nambli.com/" aria-label="nambli"><img src="./assets/nambli-mark.png" width="48" height="48" alt=""><span class="brand-wordmark" aria-hidden="true"></span></a>
-    <nav aria-label="Main navigation"><a href="#install">Connect Codex</a><a href="#setup-help">Setup help</a><a href="#other-clients">Other AI clients</a><a href="https://nambli.com/?settings=connections">Your connections</a></nav>
+    <nav aria-label="Main navigation"><a href="#install">ChatGPT &amp; Codex</a><a href="#setup-help">Setup help</a><a href="#other-clients">Other AI clients</a><a href="https://nambli.com/?settings=connections">Your connections</a></nav>
   </div></header>
   <main class="shell" id="main">
     <section class="hero" id="install" aria-labelledby="hero-heading">
-      <div class="eyebrow">nambli for Codex</div>
+      <div class="eyebrow">nambli for ChatGPT &amp; Codex</div>
       <h1 id="hero-heading">Your calendar, one conversation away.</h1>
-      <p class="lede">Open nambli in Codex, connect your calendar, and ask for what you need.</p>
-      <div class="actions"><a class="button primary" id="open-codex" href="codex://plugins/install/tor-event-calendar-ai?marketplace=personal">Open nambli in Codex</a><a class="button" href="#setup-help">First-time setup</a></div>
-      <p class="small">The button opens nambli from your Personal marketplace. If it is missing, use the setup help below.</p>
+      <p class="lede">Find time for a meeting or plan your next post from ChatGPT or Codex.</p>
+      <div class="actions">
+        <a class="button primary" id="public-listing" href="https://chatgpt.com/plugins/plugin_asdk_app_6ac54a92dbf88191918a9a882ae4fc03">Open nambli in the plugin directory</a>
+        <a class="button" href="#setup-help">Setup help</a>
+      </div>
+      <p class="small">ChatGPT and Codex share the same listing. Your workspace controls which plugins you can use.</p>
     </section>
     <section aria-labelledby="steps-heading">
       <h2 id="steps-heading">Connect in three steps</h2>
       <div class="grid">
-        <article class="tile"><h3>1. Open nambli</h3><p>In Codex, open the nambli plugin by Tor Production. Choose <strong>Connect</strong> if requested.</p></article>
-        <article class="tile"><h3>2. Choose your calendar</h3><p>Sign in in your browser. Check your calendar account and the requested permissions, then choose <strong>Allow access</strong>.</p></article>
-        <article class="tile"><h3>3. Start a conversation</h3><p>Start a new Codex chat and try the request below.</p></article>
+        <article class="tile"><h3>1. Open nambli</h3><p>Find <strong>nambli</strong> by <strong>Tor Production</strong>. If it’s already installed, use your existing connection. Otherwise review and install the plugin.</p></article>
+        <article class="tile"><h3>2. Choose your calendar</h3><p>If asked to connect, sign in to nambli in your browser. Review the account and permissions before choosing <strong>Allow access</strong>.</p></article>
+        <article class="tile"><h3>3. Check the account</h3><p>Try the request below in a new chat. Confirm the account before nambli reads any events.</p></article>
       </div>
-      <div class="panel"><h3>Your first request</h3><div class="endpoint"><code id="first-prompt">Use nambli to show my connected account and today's events in Europe/Bucharest.</code><button type="button" data-copy="first-prompt">Copy request</button></div><p class="small">Change Europe/Bucharest if you use another timezone.</p></div>
+      <div class="panel"><h3>Your first request</h3><div class="endpoint"><code id="first-prompt">Use nambli to confirm my connected account with get_profile. Wait for me to confirm it before listing today's events in Europe/Bucharest.</code><button type="button" data-copy="first-prompt">Copy request</button></div><p class="small">Change Europe/Bucharest if you use another timezone.</p></div>
     </section>
-    <details class="panel" id="setup-help"><summary>Setup help and first installation</summary>
-      <h3>nambli is not in Codex yet</h3>
-      <p><a class="button" href="codex://plugins">Open Codex plugins</a></p>
+    <details class="panel" id="setup-help"><summary>Setup help and other ways to connect</summary>
+      <h3>ChatGPT</h3>
+      <p>Check the selected workspace and look for nambli in Plugins. A local Codex installation keeps its own connections. If your workspace allows custom MCP servers, you can also connect the calendar tools manually.</p>
+      <p><a href="https://github.com/Tor-Production/tor-event-calendar-ai/blob/develop/ecosystems/chatgpt/README.md">ChatGPT setup and account checks</a></p>
+      <h3>Codex</h3>
+      <p>Check your existing plugins before adding another source. If you already use a Personal marketplace for nambli, you can open it directly.</p>
+      <div class="actions"><a class="button" href="codex://plugins">Open Codex plugins</a><a class="button" id="open-codex" href="codex://plugins/install/tor-event-calendar-ai?marketplace=personal">Open Personal installation</a></div>
       <p>In the plugin browser, add the GitHub marketplace <code>https://github.com/Tor-Production/tor-event-calendar-ai</code>, then find <strong>nambli</strong> by <strong>Tor Production</strong> and install it. If your Codex version offers custom MCP setup instead, follow the steps below.</p>
-      <p class="small" id="catalog-status">nambli's public OpenAI directory listing is still a draft. The GitHub installation is a separate route.</p>
-      <a class="button" id="public-listing" hidden>Open public nambli listing</a>
+      <p><a href="https://github.com/Tor-Production/tor-event-calendar-ai/blob/develop/ecosystems/codex/README.md">Codex setup and updates</a></p>
       <details id="manual-mcp"><summary>Connect the calendar manually</summary>
-        <ol class="steps"><li>Open <strong>Settings → Plugins → MCPs → Add → custom MCP</strong>.</li><li>Name the connection <strong>nambli</strong>, select <strong>Streamable HTTP</strong>, and paste the server URL below.</li><li>Connect, sign in, and review the calendar account before allowing access.</li></ol>
+        <ol class="steps"><li>In ChatGPT, open <strong>Plugins → + → Add custom MCP server</strong> if available. In Codex, open <strong>Settings → Plugins → MCPs → Add → custom MCP</strong>.</li><li>Name the connection <strong>nambli</strong>, select <strong>Streamable HTTP</strong> with OAuth, and paste the server URL below.</li><li>Connect, sign in, and review the calendar account before allowing access.</li></ol>
         <div class="endpoint"><code id="mcp-url">https://nambli.com/mcp</code><button type="button" data-copy="mcp-url">Copy server URL</button></div>
         <p class="small">Manual setup connects the calendar tools. It does not install the packaged skill.</p>
       </details>
@@ -124,8 +130,8 @@
       <p>Use nambli with another MCP-compatible client. Ask its AI to help with setup, or expand the instructions for your app.</p>
       <h3>Ask your AI to set it up</h3>
       <p>Copy this request into your AI client. You will finish account sign-in and consent in your browser.</p>
-      <div class="endpoint"><code id="ai-setup-prompt">Help me connect nambli to this AI client. Use the client&#x27;s official MCP setup method for a remote Streamable HTTP server named nambli at https://nambli.com/mcp, with browser OAuth. Inspect the existing configuration and preserve other connections. If you can configure it here, do so; otherwise give me the exact steps for this client. Let me finish sign-in and account consent in my browser. Then verify the connection by showing my connected account and today&#x27;s events in Europe/Bucharest. If this client cannot use remote OAuth MCP, explain the supported local helper alternative at https://github.com/Tor-Production/tor-event-calendar-ai. Do not claim success until the connection is verified.</code><button type="button" data-copy="ai-setup-prompt">Copy setup request</button></div>
-      <p class="small">After connecting, ask: “Use nambli to show my connected account and today's events in Europe/Bucharest.” Change the timezone as needed.</p>
+      <div class="endpoint"><code id="ai-setup-prompt">Help me connect nambli to this AI client. Use the client&#x27;s official MCP setup method for a remote Streamable HTTP server named nambli at https://nambli.com/mcp, with browser OAuth. Inspect the existing configuration and preserve other connections. Configure it here if possible. Otherwise give me the exact steps for this client. Let me finish sign-in and account consent in my browser. Use nambli to confirm my connected account with get_profile. Wait for me to confirm it before listing today&#x27;s events in Europe/Bucharest. If remote OAuth MCP is unavailable, offer the web calendar at https://nambli.com/app. If this client can run local commands and I choose the CLI, follow https://github.com/Tor-Production/tor-event-calendar-ai/blob/develop/README.md#optional-local-cli. Do not claim success until the connection is verified.</code><button type="button" data-copy="ai-setup-prompt">Copy setup request</button></div>
+      <p class="small">Confirm the account before sharing any events. Change the timezone as needed.</p>
       <details id="client-claude"><summary>Claude Code</summary><p>Run the command below, then open /mcp in Claude Code and authenticate nambli in your browser.</p><pre><code id="config-claude">claude mcp add --transport http nambli https://nambli.com/mcp</code></pre><button type="button" data-copy="config-claude">Copy Claude Code setup</button><p><a href="https://code.claude.com/docs/en/mcp">Official Claude Code instructions</a></p></details>
       <details id="client-claude-desktop"><summary>Claude web and Desktop</summary><p>Open Customize → Connectors, add a custom connector named nambli with the server URL below, then connect it. Enable it for your conversation. Custom connectors depend on your plan and workspace permissions.</p><pre><code id="config-claude-desktop">https://nambli.com/mcp</code></pre><button type="button" data-copy="config-claude-desktop">Copy Claude web and Desktop setup</button><p><a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp">Official Claude web and Desktop instructions</a></p></details>
       <details id="client-cursor"><summary>Cursor</summary><p><a class="button primary" href="cursor://anysphere.cursor-deeplink/mcp/install?name=nambli&amp;config=eyJ1cmwiOiJodHRwczovL25hbWJsaS5jb20vbWNwIn0%3D">Add nambli to Cursor</a></p><p>Review the server configuration in Cursor, then complete browser sign-in and account consent. For manual setup, merge this entry into your global ~/.cursor/mcp.json or project .cursor/mcp.json and connect nambli in MCP settings.</p><pre><code id="config-cursor">{
@@ -149,7 +155,7 @@
     </section>
     <p class="small">No nambli connection yet? Use the setup instructions above first. The server cannot read a chat attachment until your client supplies a supported file transfer. A browser upload link still requires you to select and upload the file; ask your AI to verify the saved attachment afterward. <a href="https://github.com/Tor-Production/tor-event-calendar-ai/blob/develop/skills/nambli/references/files.md">File workflow and downloads</a></p>
     <p class="small">To attach a file, add it to your chat and ask nambli which event and File field to save it to. Supported Codex and ChatGPT hosts transfer it directly; clients without attachment support can use the signed-in calendar upload page.</p>
-    <p class="small">Calendar access lets Codex find and manage your entries, drafts, and named files. Calendar actions never publish or schedule social posts. Changing the website login does not change an existing Codex connection. Review or revoke it in <a href="https://nambli.com/?settings=connections">Connections &amp; tokens</a>.</p>
+    <p class="small">Calendar access lets ChatGPT or Codex find and manage your entries, drafts, and named files. Calendar actions never publish or schedule social posts. Changing the website login does not change an existing connection. Review or revoke it in <a href="https://nambli.com/?settings=connections">Connections &amp; tokens</a>.</p>
     <p class="small" id="copy-result" role="status" aria-live="polite"></p>
     <footer><a href="https://nambli.com/">Open calendar</a><a href="https://github.com/Tor-Production/tor-event-calendar-ai/issues">Support</a><a href="https://nambli.com/privacy">Privacy</a><a href="https://nambli.com/ai/terms">Terms</a></footer>
   </main>
@@ -162,13 +168,6 @@
     }));
     document.querySelectorAll('a[href="#setup-help"]').forEach(link => link.addEventListener('click', () => { document.querySelector('#setup-help').open = true; }));
     if (location.hash === '#setup-help') document.querySelector('#setup-help').open = true;
-    fetch('./install-config.json', { cache: 'no-store' }).then(response => { if (!response.ok) throw new Error(); return response.json(); }).then(config => {
-      if (config.listingStatus !== 'published' || typeof config.listingURL !== 'string') return;
-      const url = new URL(config.listingURL);
-      if (url.origin !== 'https://chatgpt.com' || url.username || url.password || url.search || url.hash || !/^\/plugins\/plugins_[a-zA-Z0-9]+\/?$/.test(url.pathname)) return;
-      const listing = document.querySelector('#public-listing'); listing.href = url.href; listing.hidden = false;
-      document.querySelector('#catalog-status').textContent = 'nambli is available in the public Plugins Directory.';
-    }).catch(() => {});
   </script>
 </body>
 </html>
