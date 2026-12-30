@@ -2,17 +2,23 @@
 
 Open nambli, connect your calendar, and ask for what you need.
 
-[**Open nambli in Codex**](codex://plugins/install/tor-event-calendar-ai?marketplace=nambli) · [Setup guide](https://nambli.com/connect-ai)
+[**Open nambli for ChatGPT and Codex**](https://chatgpt.com/plugins/plugin_asdk_app_6ac54a92dbf88191918a9a882ae4fc03) · [Setup guide](https://nambli.com/connect-ai)
 
-1. Open the installed **nambli** plugin by **Tor Production** and choose **Connect** if requested.
+1. Open **nambli** by **Tor Production** in the plugin directory. Use your existing connection if available. Otherwise review and install the plugin and choose **Connect** when prompted.
 2. Sign in to your calendar, check the account and requested access, and choose **Allow access**.
-3. Start a new Codex chat and try: **Use nambli to show my connected account and today's events in Europe/Bucharest.**
+3. Start a new chat in ChatGPT or Codex. Try **Use nambli to confirm my connected account with get_profile. Wait for me to confirm it before listing today's events in Europe/Bucharest.**
 
-The button opens the plugin from a configured `nambli` marketplace. If nambli is missing, use the setup help in the guide. The OpenAI directory submission is in review and unpublished; the GitHub package and marketplace are separate distribution routes. Installing a skill alone does not connect an account.
+The [nambli listing](https://chatgpt.com/plugins/plugin_asdk_app_6ac54a92dbf88191918a9a882ae4fc03) shows version 0.3.2. ChatGPT and Codex use a [shared OpenAI directory](https://developers.openai.com/plugins/concepts/plugins). A first installation needs no custom marketplace. Availability depends on your account and workspace. Check the connection in the client where you plan to work. Installing a skill alone does not connect an account.
 
 Recording a demo with an existing installation? Follow the [English recording guide](submission/recording-guide.txt), with exact prompts, the isolated demo identity and Europe/Bucharest examples. Show the installed plugin and connection; reinstalling is unnecessary.
 
 ## First installation
+
+Use the directory above for [ChatGPT](ecosystems/chatgpt/README.md) or [Codex](ecosystems/codex/README.md). To update a plugin, check which source you already use before adding another one.
+
+### Alternative Codex setup
+
+If you already added the GitHub marketplace, [open nambli in Codex](codex://plugins/install/tor-event-calendar-ai?marketplace=nambli).
 
 In Codex's plugin browser, add the GitHub marketplace `https://github.com/Tor-Production/tor-event-calendar-ai`, open **nambli**, and install it. If your Codex version offers only custom MCP setup, use **Settings → Plugins → MCPs → Add → custom MCP**, name it **nambli**, choose **Streamable HTTP**, and enter `https://nambli.com/mcp`. This manual route connects calendar tools; it does not install the packaged skill.
 
@@ -67,14 +73,14 @@ Use an exact date, time and IANA timezone for changes. Custom values stay in `cu
 
 ## Other AI clients
 
-Codex has a direct opening button. Other clients use the instructions below or the [setup guide](https://tor-production.github.io/tor-event-calendar-ai/#other-clients).
+For other clients, use the instructions below or the [setup guide](https://tor-production.github.io/tor-event-calendar-ai/#other-clients).
 
 ### Ask your AI to set it up
 
 Copy this request into your AI client:
 
 ```text
-Help me connect nambli to this AI client. Use the client's official MCP setup method for a remote Streamable HTTP server named nambli at https://nambli.com/mcp, with browser OAuth. Inspect the existing configuration and preserve other connections. Configure it here if possible. Otherwise give me the exact steps for this client. Let me finish sign-in and account consent in my browser. Then verify the connection by showing my connected account and today's events in Europe/Bucharest. If remote OAuth MCP is unavailable, offer the web calendar at https://nambli.com/app. If this client can run local commands and I choose the CLI, follow https://github.com/Tor-Production/tor-event-calendar-ai/blob/develop/README.md#optional-local-cli. Do not claim success until the connection is verified.
+Help me connect nambli to this AI client. Use the client's official MCP setup method for a remote Streamable HTTP server named nambli at https://nambli.com/mcp, with browser OAuth. Inspect the existing configuration and preserve other connections. Configure it here if possible. Otherwise give me the exact steps for this client. Let me finish sign-in and account consent in my browser. Use nambli to confirm my connected account with get_profile. Wait for me to confirm it before listing today's events in Europe/Bucharest. If remote OAuth MCP is unavailable, offer the web calendar at https://nambli.com/app. If this client can run local commands and I choose the CLI, follow https://github.com/Tor-Production/tor-event-calendar-ai/blob/develop/README.md#optional-local-cli. Do not claim success until the connection is verified.
 ```
 
 ### Manual setup
@@ -212,13 +218,15 @@ The CLI stores the pending request, absolute source paths and file hashes in the
 
 ## Source validation and support
 
-Run `python scripts/test_setup_docs.py` to check the setup prompt and fallback links offline.
+Run `python scripts/test_setup_docs.py` to check the directory link, setup prompt and fallback links offline. Run `python scripts/test_chatgpt_package.py` with [the ChatGPT test requirements](ecosystems/chatgpt/README.md#portable-chatgpt-candidate) to validate the portable package, and `node scripts/test-download.mjs` for the local download checks.
 
 From a clean checkout run `npm ci --ignore-scripts`, `npm test`, create `dist/`, then run `npm pack --pack-destination dist`, `python scripts/package.py`, and `python scripts/test_package.py`. Package checks do not establish catalog approval or OAuth acceptance. [Support](https://github.com/Tor-Production/tor-event-calendar-ai/issues) · [Privacy](https://nambli.com/privacy) · [Terms](https://nambli.com/ai/terms) · [Catalog status](submission/status.md)
 
 ## Plugin development workspace
 
-All ecosystem plugins live in this repository; the private calendar repository owns the server. See [ecosystem ownership and task map](ecosystems/README.md). Shared upload/download recovery is documented in [file workflow](skills/nambli/references/files.md), including setup when no connector is installed. Server download support is deployed on nambli.com. The GitHub release, installed 0.3.3-dev.5 candidate and OpenAI listing are separate. The owner completed the six legal declarations and submitted nambli 0.3.2 on 6 October. The last direct Portal inspection on 15 October showed **In review / Not published**; the owner confirmed the current review remains pending on 20 October. Keep that submission frozen until approval. The [post-approval checklist](submission/post-approval-update.md) pins existing artifacts and records the remaining update gates; no replacement was uploaded. At the 15 October inspection, the old 0.2.3 entry showed **Changes required / Not published** after cancellation, with no itemized reviewer criticism visible. See [current scan state and historical acceptance evidence](submission/status.md). All eight native Codex review cases and natural OAuth refresh passed for the exact 0.3.2 package; they do not certify the later publication workflows. The separate IDE matrix remains open. Earlier GitHub release tags and assets remain unchanged.
+This repository contains the ecosystem plugins. The calendar service hosts MCP and supports downloads. See the [ecosystem guides](ecosystems/README.md) and [file workflow](skills/nambli/references/files.md) for setup and recovery.
+
+OpenAI lists nambli 0.3.2 publicly. The [catalog status](submission/status.md) records the December scan and earlier review history. The GitHub releases, development candidates and public plugin have separate release histories. Review of the 0.3.2 package covered eight native Codex cases and OAuth refresh. Later publication workflows and other clients require separate verification. The [post-approval checklist](submission/post-approval-update.md) preserves earlier artifacts and the steps for a future update.
 
 ## Claude Code automatic-file candidate — 2026-10-13
 
