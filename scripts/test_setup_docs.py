@@ -5,7 +5,7 @@ import re
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import parse_qs, unquote, urlencode, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 README = (ROOT / 'README.md').read_text(encoding='utf-8')
@@ -29,6 +29,73 @@ class SetupLinks(HTMLParser):
 
 
 class SetupDocs(unittest.TestCase):
+    def test_vscode_install_links_match_both_configurations(self):
+        folder = ROOT / 'ecosystems/vscode'
+        detail = (folder / 'README.md').read_text(encoding='utf-8')
+        server = {'type': 'http', 'url': 'https://nambli.com/mcp'}
+        self.assertEqual(json.loads((folder / 'mcp.json').read_text()),
+                         {'servers': {'nambli': server}})
+        self.assertEqual(json.loads((folder / 'copilot.mcp.json').read_text()),
+                         {'mcpServers': {'nambli': {**server, 'tools': ['*']}}})
+        section = SITE.split('<details id="client-vscode">')[1].split('<details id="client-copilot">')[0]
+        parsed = SetupLinks()
+        parsed.feed(section)
+        direct = [link['href'] for link in parsed.links if link['href'].startswith('vscode')]
+        self.assertEqual([link['href'] for link in parsed.links if 'primary' in link.get('class', '').split()],
+                         [direct[0]])
+        self.assertEqual([urlsplit(link).scheme for link in direct], ['vscode', 'vscode-insiders'])
+        for link in direct:
+            uri = urlsplit(link)
+            self.assertEqual((uri.netloc, uri.path, uri.fragment), ('', 'mcp/install', ''))
+            self.assertEqual(json.loads(unquote(uri.query)), {'name': 'nambli', **server})
+        for source in (README, detail):
+            links = re.findall(r'\((https://vscode\.dev/redirect\?[^)]+)\)', source)
+            self.assertEqual([parse_qs(urlsplit(link).query) for link in links],
+                             [{'url': [link]} for link in direct])
+        self.assertIn('<code id="config-vscode">https://nambli.com/mcp</code>', section)
+        self.assertIn('MCP: Add Server', section)
+
+    def test_copilot_catalog_and_separate_copy_commands(self):
+        catalog = json.loads((ROOT / '.github/plugin/marketplace.json').read_text())
+        plugin = json.loads((ROOT / 'plugin.json').read_text())
+        config = json.loads((ROOT / 'mcp.json').read_text())
+        self.assertEqual(catalog['name'], 'nambli')
+        self.assertEqual([(entry['name'], entry['source']) for entry in catalog['plugins']],
+                         [('tor-event-calendar-ai', './')])
+        self.assertEqual(plugin['name'], catalog['plugins'][0]['name'])
+        self.assertEqual(plugin['$schema'], 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json')
+        self.assertEqual(config, {
+            '$schema': 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json',
+            'mcpServers': {'nambli': {'type': 'streamable-http', 'url': 'https://nambli.com/mcp'}},
+        })
+        skill = (ROOT / 'skills/nambli/SKILL.md').read_text(encoding='utf-8')
+        self.assertIn('disable-model-invocation: true', skill.split('---')[1].splitlines())
+        section = SITE.split('<details id="client-copilot">')[1].split('<details id="client-gemini">')[0]
+        commands = {
+            'copilot-marketplace': 'copilot plugin marketplace add Tor-Production/tor-event-calendar-ai#main',
+            'config-copilot': 'copilot plugin install tor-event-calendar-ai@nambli',
+            'copilot-manual': 'copilot mcp add --transport http nambli https://nambli.com/mcp',
+        }
+        self.assertEqual(re.findall(r'data-copy="([^"]+)"', section), list(commands))
+        self.assertNotIn('ghapp:', section)
+        for target, command in commands.items():
+            self.assertEqual(re.findall(f'<code id="{target}">([^<]+)</code>', SITE), [command])
+            self.assertIn(command, README)
+            self.assertIn(command, (ROOT / 'ecosystems/copilot-cli/README.md').read_text(encoding='utf-8'))
+
+    def test_copilot_file_workflow_and_host_boundaries(self):
+        for host, client, native in [('vscode', 'vscode', 83), ('copilot-cli', 'copilot', 84)]:
+            path = f'ecosystems/{host}/README.md'
+            self.assertIn(f']({path})', README)
+            self.assertIn(f'/blob/develop/{path}"', SITE)
+            guide = (ROOT / path).read_text(encoding='utf-8')
+            self.assertIn(f'https://nambli.com/connect-ai?client={client}', guide)
+            self.assertIn(f'/issues/{native})', guide)
+            for name in ('get_profile', 'list_events', 'get_event', 'create_event', 'update_event',
+                         'get_capabilities', 'upload_file', 'uploadId', 'prepare_file_upload',
+                         'get_file_upload_link', 'get_file_download', 'resources/read', 'browserUrl'):
+                self.assertIn(f'`{name}`', guide)
+
     def test_claude_custom_form_matches_shared_server_and_manual_setup(self):
         server = 'https://nambli.com/mcp'
         for path in ('.mcp.json', 'ecosystems/claude-code/mcp.json'):
