@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "nambli": {
+      "type": "http",
+      "url": "https://nambli.com/mcp"
+    }
+  }
+}

@@ -133,23 +133,31 @@ Merge this entry into your global ~/.cursor/mcp.json or project .cursor/mcp.json
 
 #### VS Code / GitHub Copilot
 
-Run MCP: Add Server from the Command Palette. Choose an HTTP server, enter the URL below, name it nambli, and choose where to save it. Start the server and finish authentication when prompted.
+[**Add nambli to VS Code**](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522nambli%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fnambli.com%252Fmcp%2522%257D) · [**Add to VS Code Insiders**](https://vscode.dev/redirect?url=vscode-insiders%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522nambli%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fnambli.com%252Fmcp%2522%257D) · [Setup on nambli](https://nambli.com/connect-ai?client=vscode)
 
-```text
-https://nambli.com/mcp
-```
-
-[Official instructions](https://code.visualstudio.com/docs/agent-customization/mcp-servers)
+Check **MCP Servers** for an existing nambli connection. Review the HTTP server, scope and trust prompt in the editor. This adds calendar tools only. For manual setup use **MCP: Add Server → HTTP**, enter `https://nambli.com/mcp`, name it `nambli` and choose **Copilot Global** or the workspace. Finish browser OAuth and verify `get_profile` before a calendar request. See [configuration samples and file checks](ecosystems/vscode/README.md).
 
 #### GitHub Copilot CLI
 
-Run the command below, then open /mcp in Copilot CLI to check the server and finish authentication.
+Check `/plugin` and `/mcp` first. If you already have the intended server through Copilot Global, you can reuse it. For a new plugin install, register the public marketplace once in your terminal.
 
-```text
+```sh
+copilot plugin marketplace add Tor-Production/tor-event-calendar-ai#main
+```
+
+Verify the source and review `copilot plugin marketplace browse nambli`. Install for your user.
+
+```sh
+copilot plugin install tor-event-calendar-ai@nambli
+```
+
+For MCP tools only, skip both commands above and use this alternative once.
+
+```sh
 copilot mcp add --transport http nambli https://nambli.com/mcp
 ```
 
-[Official instructions](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/overview)
+Start a new session, select nambli in `/mcp`, finish browser OAuth and verify `get_profile`. Invoke the plugin’s core skill explicitly. See [CLI setup, updates and file checks](ecosystems/copilot-cli/README.md).
 
 #### Gemini CLI
 
