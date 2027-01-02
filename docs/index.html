@@ -153,8 +153,40 @@
     &quot;nambli&quot;: { &quot;url&quot;: &quot;https://nambli.com/mcp&quot; }
   }
 }</code></pre><button type="button" data-copy="config-cursor">Copy Cursor setup</button><p><a href="https://cursor.com/docs/mcp">Official Cursor instructions</a></p></details>
-      <details id="client-vscode"><summary>VS Code / GitHub Copilot</summary><p class="actions"><a class="button primary" href="vscode:mcp/install?%7B%22name%22%3A%22nambli%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fnambli.com%2Fmcp%22%7D">Add nambli to VS Code</a><a class="button" href="vscode-insiders:mcp/install?%7B%22name%22%3A%22nambli%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fnambli.com%2Fmcp%22%7D">Add to VS Code Insiders</a></p><p>Review the server configuration and installation scope in VS Code, then complete browser sign-in and account consent. For manual setup, run MCP: Add Server from the Command Palette, choose an HTTP server, enter the URL below, name it nambli, and choose where to save it.</p><pre><code id="config-vscode">https://nambli.com/mcp</code></pre><button type="button" data-copy="config-vscode">Copy VS Code / GitHub Copilot setup</button><p><a href="https://code.visualstudio.com/docs/agent-customization/mcp-servers">Official VS Code / GitHub Copilot instructions</a></p></details>
-      <details id="client-copilot"><summary>GitHub Copilot CLI</summary><p>Run the command below, then open /mcp in Copilot CLI to check the server and finish authentication.</p><pre><code id="config-copilot">copilot mcp add --transport http nambli https://nambli.com/mcp</code></pre><button type="button" data-copy="config-copilot">Copy GitHub Copilot CLI setup</button><p><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/overview">Official GitHub Copilot CLI instructions</a></p></details>
+      <details id="client-vscode">
+        <summary>VS Code / GitHub Copilot</summary>
+        <p>Check MCP Servers for nambli first. The buttons open a server review in your editor. Choose the scope and approve only the intended server. This adds calendar tools only.</p>
+        <p class="actions">
+          <a class="button primary" href="vscode:mcp/install?%7B%22name%22%3A%22nambli%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fnambli.com%2Fmcp%22%7D">Add nambli to VS Code</a>
+          <a class="button" href="vscode-insiders:mcp/install?%7B%22name%22%3A%22nambli%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fnambli.com%2Fmcp%22%7D">Add to VS Code Insiders</a>
+        </p>
+        <details><summary>Manual setup in VS Code</summary>
+          <p>Run MCP: Add Server from the Command Palette. Choose HTTP, paste the URL and name the server nambli. Select Copilot Global for personal use or Workspace for this project.</p>
+          <pre><code id="config-vscode">https://nambli.com/mcp</code></pre>
+          <button type="button" data-copy="config-vscode">Copy server URL</button>
+        </details>
+        <p>Start the server, finish browser OAuth and check the account with get_profile before requesting events. If Copilot cannot transfer a file, ask for a private upload or download link.</p>
+        <p><a href="https://github.com/Tor-Production/tor-event-calendar-ai/blob/develop/ecosystems/vscode/README.md">Setup and file guide</a> · <a href="https://code.visualstudio.com/docs/agents/reference/mcp-configuration">Official VS Code instructions</a></p>
+      </details>
+      <details id="client-copilot">
+        <summary>GitHub Copilot CLI</summary>
+        <p>Check /plugin and /mcp first. Reuse an existing nambli connection. For a new install, run these commands separately in your terminal.</p>
+        <h3>1. Add the marketplace</h3>
+        <p>Skip this step if nambli is already registered. Verify that the source is Tor-Production/tor-event-calendar-ai on main.</p>
+        <pre><code id="copilot-marketplace">copilot plugin marketplace add Tor-Production/tor-event-calendar-ai#main</code></pre>
+        <button type="button" data-copy="copilot-marketplace">Copy marketplace command</button>
+        <h3>2. Install the plugin</h3>
+        <p>Review the source and permissions. The plugin adds calendar tools and an explicitly invoked skill for your user.</p>
+        <pre><code id="config-copilot">copilot plugin install tor-event-calendar-ai@nambli</code></pre>
+        <button type="button" class="button primary" data-copy="config-copilot">Copy install command</button>
+        <details><summary>Calendar tools only</summary>
+          <p>Skip the plugin and use this alternative once to add the server to your user settings. Keep other servers.</p>
+          <pre><code id="copilot-manual">copilot mcp add --transport http nambli https://nambli.com/mcp</code></pre>
+          <button type="button" data-copy="copilot-manual">Copy manual MCP command</button>
+        </details>
+        <p>In a new session, select nambli in /mcp. Finish browser OAuth and check the account with get_profile before requesting events. If file transfer is unavailable, ask for a private upload or download link.</p>
+        <p><a href="https://github.com/Tor-Production/tor-event-calendar-ai/blob/develop/ecosystems/copilot-cli/README.md">Setup and file guide</a> · <a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing">Official CLI instructions</a></p>
+      </details>
       <details id="client-gemini"><summary>Gemini CLI</summary><p>Merge this entry into ~/.gemini/settings.json. Restart Gemini CLI, then run /mcp auth nambli to complete browser sign-in.</p><pre><code id="config-gemini">{
   &quot;mcpServers&quot;: {
     &quot;nambli&quot;: { &quot;httpUrl&quot;: &quot;https://nambli.com/mcp&quot; }
@@ -183,6 +215,14 @@
     document.querySelectorAll('a[href="#setup-help"]').forEach(link => link.addEventListener('click', () => { document.querySelector('#setup-help').open = true; }));
     if (location.hash === '#setup-help') document.querySelector('#setup-help').open = true;
     if (new URLSearchParams(location.search).get('client') === 'claude-desktop' || location.hash === '#client-claude-desktop') document.querySelector('#client-claude-desktop').open = true;
+    const client = new URLSearchParams(location.search).get('client');
+    for (const key of ['vscode', 'copilot']) {
+      if (client === key || location.hash === '#client-' + key) {
+        const guide = document.getElementById('client-' + key);
+        guide.open = true;
+        if (client === key && !location.hash) guide.scrollIntoView();
+      }
+    }
   </script>
 </body>
 </html>
