@@ -56,12 +56,18 @@ class SetupDocs(unittest.TestCase):
             self.assertIn(f']({form})', source)
             self.assertIn(server, source)
         for source in (section, manual, detail):
+            self.assertIn('Plugins → Your plugins → Show all', source)
+            self.assertIn('Not connected', source)
+            self.assertIn('one custom connector', source)
+            self.assertRegex(source, r'\bmay .*prefill.*\bPlugins\b')
             self.assertIn('Plugins → Add → Add custom connector', source)
             self.assertIn('Customize → Connectors', source)
             self.assertIn('Nambli MCP', source)
             self.assertIn('OAuth', source)
             self.assertIn('Automatic registration (DCR)', source)
+            self.assertIn('same browser profile', source)
             self.assertIn('+ → Plugins → Connectors', source)
+            self.assertNotIn('+ → Connectors', source)
             self.assertIn('get_profile', source)
         self.assertIn('https://nambli.com/connect-ai?client=claude-desktop', detail)
         for tool in ('get_file_upload_link', 'get_event', 'get_file_download'):

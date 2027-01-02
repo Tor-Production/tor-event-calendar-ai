@@ -149,16 +149,16 @@
       <details id="client-claude-desktop">
         <summary>Claude web and Desktop</summary>
         <p><a class="button primary" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=nambli&amp;connectorUrl=https%3A%2F%2Fnambli.com%2Fmcp">Set up nambli in Claude</a></p>
-        <p>This opens a prefilled form on the web. Use the same Claude account in Desktop and reuse any existing nambli connection.</p>
+        <p>Web and Desktop share a connection in the same Claude account. Check <strong>Plugins → Your plugins → Show all</strong> first. If <strong>nambli</strong> is listed, reuse it. If it says <strong>Not connected</strong>, choose <strong>Connect</strong>.</p>
         <ol class="steps">
-          <li>For manual setup, open <strong>Plugins → Add → Add custom connector</strong> in Desktop or <strong>Customize → Connectors → + Add → Add custom connector</strong> on the web. Paste the URL below.</li>
+          <li>For a new connection, the setup link may prefill the form or take you to <strong>Plugins</strong>. To enter the URL manually, choose <strong>Plugins → Add → Add custom connector</strong>. Older versions may show <strong>Customize → Connectors</strong>.</li>
           <li>Check the URL and choose <strong>Continue</strong>. Set the name to <strong>nambli</strong> if Claude suggests <strong>Nambli MCP</strong>. Keep <strong>OAuth</strong> and <strong>Automatic registration (DCR)</strong>. Choose <strong>Add</strong>, then <strong>Connect</strong> if prompted.</li>
-          <li>Check your calendar account and the requested permissions before allowing access in your browser.</li>
-          <li>Check <strong>+ → Plugins → Connectors</strong> in a new Desktop chat. In each client, ask nambli to run only <code>get_profile</code>. Confirm the account before reading events.</li>
+          <li>Use the same browser profile throughout sign-in and consent. Check your calendar account and permissions before allowing access.</li>
+          <li>In a new chat in each client, check <strong>+ → Plugins → Connectors</strong> and ask nambli to run only <code>get_profile</code>. Confirm the account before reading events.</li>
         </ol>
         <pre><code id="config-claude-desktop">https://nambli.com/mcp</code></pre>
         <button type="button" data-copy="config-claude-desktop">Copy nambli server URL</button>
-        <p class="small">Claude Free allows one custom connector. Your organization may need to add nambli first. Claude’s built-in file transfers exclude custom connectors. Ask for a private browser link to upload or download files.</p>
+        <p class="small">Claude Free allows one custom connector. If another connector fills that slot, keep it and use the web calendar. Your organization may need to add nambli first. Claude’s built-in file transfers exclude custom connectors. Ask for a private browser link to upload or download files.</p>
         <p><a href="https://github.com/Tor-Production/tor-event-calendar-ai/blob/develop/ecosystems/claude-web-desktop/README.md">Setup and file guide</a> · <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Claude instructions</a> · <a href="https://nambli.com/app">Open the web calendar</a></p>
       </details>
       <details id="client-cursor"><summary>Cursor</summary><p><a class="button primary" href="cursor://anysphere.cursor-deeplink/mcp/install?name=nambli&amp;config=eyJ1cmwiOiJodHRwczovL25hbWJsaS5jb20vbWNwIn0%3D">Add nambli to Cursor</a></p><p>Review the server configuration in Cursor, then complete browser sign-in and account consent. For manual setup, merge this entry into your global ~/.cursor/mcp.json or project .cursor/mcp.json and connect nambli in MCP settings.</p><pre><code id="config-cursor">{

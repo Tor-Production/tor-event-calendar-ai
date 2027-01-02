@@ -6,16 +6,20 @@ Use Chat on claude.ai or in the current Claude Desktop app. Both use your Claude
 
 ## Connect once and check each client
 
-1. Look for an existing **nambli** connection to `https://nambli.com/mcp` in **Plugins** on Desktop or **Customize → Connectors** on the web. Reuse it if available. Free allows one custom connector. If that slot is already taken by another connector, keep it and use the web calendar. On Team or Enterprise, ask an authorized administrator to add the connector under **Organization settings → Connectors**. Each member connects their own calendar.
-2. For a new connection, **Set up nambli in Claude** opens a [prefilled form](https://claude.com/docs/connectors/building/directory-vs-custom#custom-connector-install-link) on the web. For manual setup, choose **Plugins → Add → Add custom connector** in Desktop or **Customize → Connectors → + Add → Add custom connector** on the web. Enter `https://nambli.com/mcp`.
+Claude Free allows one custom connector. When that slot is occupied, **Add custom connector** may be disabled. If another connector fills the slot, keep it and use the web calendar. On Team or Enterprise, ask an authorized administrator to add nambli under **Organization settings → Connectors**. Each member connects their own calendar.
+
+1. Open **Plugins → Your plugins → Show all**. If **nambli** points to `https://nambli.com/mcp`, reuse it. If it says **Not connected**, choose **Connect** and go to step 4. If already connected, go to step 5.
+2. For a new connection, **Set up nambli in Claude** may [prefill the form](https://claude.com/docs/connectors/building/directory-vs-custom#custom-connector-install-link) or take you to **Plugins**. To enter the URL manually, choose **Plugins → Add → Add custom connector**. Older versions may show **Customize → Connectors**. Enter `https://nambli.com/mcp`.
 3. Check the exact URL, then choose **Continue**. If Claude detects **Nambli MCP**, set the name to **nambli**. Keep **OAuth** with **Automatic registration (DCR)**. Choose **Add**. If the browser does not open automatically, choose **Connect**.
-4. In the browser, check the nambli account, return destination and requested permissions. Approve only the access you intend. Reading uses `calendar.read`. Changes and uploads require `calendar.manage`. Keep credentials out of chats and URLs.
-5. In a new chat, check that nambli is enabled under **+ → Plugins → Connectors** in Desktop or **+ → Connectors** on the web. In each client, ask **Use nambli to run only get_profile. Show the connected account and wait for my confirmation.** Stop on a mismatch or if the tool is unavailable.
+4. Use the same browser profile throughout sign-in, consent and the return to Claude. Check the nambli account, return destination and requested permissions. Approve only the access you intend. Reading uses `calendar.read`. Changes and uploads require `calendar.manage`. Keep credentials out of chats and URLs.
+5. In a new chat in each client, check that nambli is enabled under **+ → Plugins → Connectors**. Ask **Use nambli to run only get_profile. Show the connected account and wait for my confirmation.** Stop on a mismatch or if the tool is unavailable.
 6. After confirming the account, try **Use list_events to show up to five events today in Europe/Bucharest.** Ask for one event by ID with `get_event`. For a new draft, specify the title, date, time and IANA timezone. Use `create_event` once, then `update_event` with the saved ID and current `eventRevision` for edits. Check the result in a second chat. Calendar writes never publish or schedule social posts.
 
-The Desktop menu labels above were checked on Claude Desktop 20.12914.0.0 for Windows with a Free account. Other versions may label these controls differently.
+The Plugins and chat menus were checked on Claude web and Claude Desktop 20.12914.0.0 for Windows with a Free account. Other versions may label these controls differently.
 
 ## Reconnect or refresh
+
+If Claude says it couldn’t confirm the request, return to the existing nambli connector and choose **Connect** again. Complete the new request in the browser profile where it opened. Moving the sign-in link to another browser can interrupt the return to Claude.
 
 The remote server updates without a local package upgrade. Compare `get_capabilities` with the tools actually available in the chat. If one is missing, check connector permissions, refresh discovery once and start a new chat. For expired or revoked access or a missing scope, reconnect the intended connector and verify `get_profile` again. Review grants in [Connections & tokens](https://nambli.com/?settings=connections). Changing the website login leaves the existing grant in place.
 
