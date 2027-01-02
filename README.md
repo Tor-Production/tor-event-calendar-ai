@@ -99,13 +99,17 @@ claude mcp add --transport http nambli https://nambli.com/mcp
 
 #### Claude web and Desktop
 
-Open Customize → Connectors, add a custom connector named nambli with the server URL below, then connect it. Enable it for your conversation. Custom connectors depend on your plan and workspace permissions.
+[**Set up nambli in Claude**](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=nambli&connectorUrl=https%3A%2F%2Fnambli.com%2Fmcp) · [Claude web and Desktop guide](ecosystems/claude-web-desktop/README.md)
+
+Reuse nambli if already connected. The link opens a prefilled form on the web. To add it manually, open **Plugins → Add → Add custom connector** in Desktop or **Customize → Connectors → + Add → Add custom connector** on the web. Paste the URL below and choose **Continue**.
 
 ```text
 https://nambli.com/mcp
 ```
 
-[Official instructions](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp)
+Set the name to **nambli** if Claude suggests **Nambli MCP**. Keep **OAuth** and **Automatic registration (DCR)**. Choose **Add**, then **Connect** if prompted. Review the calendar account and permissions in your browser. In a new Desktop chat, check **+ → Plugins → Connectors**. Ask nambli to run only `get_profile` in each client. Confirm the account before reading events.
+
+Claude Free allows one custom connector. Team and Enterprise members may need help from their organization. For files, ask for an authenticated browser upload or download link. Claude's built-in file transfers exclude custom connectors.
 
 #### Cursor
 

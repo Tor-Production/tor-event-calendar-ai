@@ -5,6 +5,7 @@ import re
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlencode
 
 ROOT = Path(__file__).resolve().parents[1]
 README = (ROOT / 'README.md').read_text(encoding='utf-8')
@@ -28,6 +29,44 @@ class SetupLinks(HTMLParser):
 
 
 class SetupDocs(unittest.TestCase):
+    def test_claude_custom_form_matches_shared_server_and_manual_setup(self):
+        server = 'https://nambli.com/mcp'
+        for path in ('.mcp.json', 'ecosystems/claude-code/mcp.json'):
+            config = json.loads((ROOT / path).read_text(encoding='utf-8'))
+            self.assertEqual(config['mcpServers']['nambli'], {'type': 'http', 'url': server})
+        form = 'https://claude.ai/customize/connectors?' + urlencode({
+            'modal': 'add-custom-connector', 'connectorName': 'nambli', 'connectorUrl': server,
+        })
+        section = SITE.split('<details id="client-claude-desktop">')[1].split('</details>')[0]
+        parsed = SetupLinks()
+        parsed.feed(section)
+        primary = [link for link in parsed.links if 'primary' in link.get('class', '').split()]
+        self.assertEqual([link.get('href') for link in primary], [form])
+        self.assertNotIn('hidden', primary[0])
+        self.assertEqual(re.findall(r'<code id="config-claude-desktop">([^<]+)</code>', SITE), [server])
+        self.assertIn('data-copy="config-claude-desktop"', section)
+        self.assertIn(f'href="{CALENDAR}"', section)
+
+        guide = 'ecosystems/claude-web-desktop/README.md'
+        self.assertIn(f'({guide})', README)
+        self.assertIn(f'/blob/develop/{guide}"', section)
+        manual = README.split('#### Claude web and Desktop')[1].split('#### Cursor')[0]
+        detail = (ROOT / guide).read_text(encoding='utf-8')
+        for source in (manual, detail):
+            self.assertIn(f']({form})', source)
+            self.assertIn(server, source)
+        for source in (section, manual, detail):
+            self.assertIn('Plugins → Add → Add custom connector', source)
+            self.assertIn('Customize → Connectors', source)
+            self.assertIn('Nambli MCP', source)
+            self.assertIn('OAuth', source)
+            self.assertIn('Automatic registration (DCR)', source)
+            self.assertIn('+ → Plugins → Connectors', source)
+            self.assertIn('get_profile', source)
+        self.assertIn('https://nambli.com/connect-ai?client=claude-desktop', detail)
+        for tool in ('get_file_upload_link', 'get_event', 'get_file_download'):
+            self.assertIn(f'`{tool}`', detail)
+
     def test_shared_directory_is_first_install_route_without_javascript(self):
         config = json.loads((ROOT / 'docs/install-config.json').read_text(encoding='utf-8'))
         self.assertEqual(config['listingStatus'], 'published')
